@@ -12,7 +12,9 @@ export const translator = (language: Language) =>
 export function createFormatter(t: Translate, language: Language, currency: string) {
   // Isolates a left-to-right run, so "-1,500" keeps its sign in front inside Urdu text.
   const ltr = (text: string) => (language === 'ur' ? `\u2066${text}\u2069` : text);
-  const date = (iso: string) => {
+  // Isolates a right-to-left run: beside an English name, a date's day would join the name.
+  const rtl = (text: string) => (language === 'ur' ? `\u2067${text}\u2069` : text);
+  const plainDate = (iso: string) => {
     const [y, m, d] = iso.split('-').map(Number);
     return `${d} ${t(`months.${m}`)} ${y}`;
   };
@@ -29,10 +31,10 @@ export function createFormatter(t: Translate, language: Language, currency: stri
     percent: (value: number) => ltr(`${formatNumber(value, 1)}%`),
     phone: (key: string | null, countryCode: string) =>
       key ? ltr(localPhone(key, countryCode)) : '',
-    date,
+    date: (iso: string) => rtl(plainDate(iso)),
     time,
     moment: (moment: string) =>
-      `${date(dateOf(moment))}${language === 'ur' ? '،' : ','} ${time(timeOf(moment))}`,
+      rtl(`${plainDate(dateOf(moment))}${language === 'ur' ? '،' : ','} ${time(timeOf(moment))}`),
     month: (month: string) => {
       const [y, m] = month.split('-').map(Number);
       return `${t(`months.${m}`)} ${y}`;

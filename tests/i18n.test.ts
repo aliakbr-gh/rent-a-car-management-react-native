@@ -51,7 +51,7 @@ describe('formatting', () => {
     expect([f.money(1234.5), f.money(-1500), f.percent(33.333)]).toEqual(['Rs 1,234.5', '-Rs 1,500', '33.3%']);
     expect(['00:05', '12:00', '23:59'].map(f.time)).toEqual(['12:05 AM', '12:00 PM', '11:59 PM']);
     expect(f.moment('2026-12-07T09:30')).toBe('7 Dec 2026, 9:30 AM');
-    expect(u.date('2026-12-07')).toBe('7 دسمبر 2026');
+    expect(u.date('2026-12-07')).toBe('\u20677 دسمبر 2026\u2069');
     expect(u.money(-5)).toBe('\u2066-Rs 5\u2069');
   });
   it('names the field in errors and hides unexpected ones', () => {

@@ -9,14 +9,13 @@ const e = escapeHtml;
 
 function page(language: Language, style: string, body: string): string {
   const urdu = language === 'ur';
-  // Latin letters come from the system font; the Nastaliq font draws every Urdu name either way.
-  const font = urdu ? 'UrduNastaliq, Roboto, sans-serif' : 'Roboto, UrduNastaliq, sans-serif';
+  // Roboto has no Urdu letters, so it takes Latin and digits and Nastaliq draws the rest.
   return `<!DOCTYPE html><html lang="${language}" dir="${urdu ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><style>
 @font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq.ttf);font-weight:400}
 @font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq_bold.ttf);font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:${font};line-height:${urdu ? 2 : 1.4};color:#000;-webkit-print-color-adjust:exact}
+body{font-family:Roboto,UrduNastaliq,sans-serif;line-height:${urdu ? 2 : 1.4};color:#000;-webkit-print-color-adjust:exact}
 ${style}</style></head><body>${body}</body></html>`;
 }
 

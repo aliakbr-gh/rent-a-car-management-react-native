@@ -11,6 +11,7 @@ import android.print.PdfWriter
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.view.View
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.core.content.FileProvider
@@ -23,7 +24,9 @@ class RentDocsModule(private val context: ReactApplicationContext) :
   NativeRentDocsSpec(context) {
 
   private val main = Handler(Looper.getMainLooper())
-  // A WebView that is collected before printing ends leaves an empty document.
+  // Off-screen pages have no window to keep them alive, and a collected page never finishes.
+  private val working = mutableSetOf<WebView>()
+  // The print dialog reads the page for as long as it is open, and does not say when it is done.
   private var printing: WebView? = null
 
   override fun getName() = NAME
@@ -41,12 +44,15 @@ class RentDocsModule(private val context: ReactApplicationContext) :
     promise: Promise,
   ) {
     onMain(promise) {
-      render(context, html, widthMm) { view, contentMm ->
+      render(context, html, widthMm, promise) { view, contentMm ->
         val file = target(fileName)
         val page = attributes(widthMm, if (heightMm > 0) heightMm else contentMm)
         PdfWriter.write(view.createPrintDocumentAdapter(file.name), page, file) { error ->
-          view.destroy()
-          if (error == null) promise.resolve(file.path) else promise.reject("PDF", error)
+          // False when time ran out first, and the promise is already settled.
+          if (release(view)) {
+            view.destroy()
+            if (error == null) promise.resolve(file.path) else promise.reject("PDF", error)
+          }
         }
       }
     }
@@ -61,7 +67,8 @@ class RentDocsModule(private val context: ReactApplicationContext) :
   ) {
     onMain(promise) {
       val activity = context.currentActivity ?: throw IllegalStateException("No activity")
-      render(activity, html, widthMm) { view, contentMm ->
+      render(activity, html, widthMm, promise) { view, contentMm ->
+        release(view)
         printing = view
         val manager = activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
         manager.print(
@@ -124,6 +131,15 @@ class RentDocsModule(private val context: ReactApplicationContext) :
     }
   }
 
+  private fun release(view: WebView) = working.remove(view)
+
+  private fun fail(view: WebView, promise: Promise, reason: String) {
+    if (release(view)) {
+      view.destroy()
+      promise.reject("RENDER", reason)
+    }
+  }
+
   private fun attributes(widthMm: Double, heightMm: Double) =
     PrintAttributes.Builder()
       .setMediaSize(PrintAttributes.MediaSize("page", "page", mils(widthMm), mils(heightMm)))
@@ -139,9 +155,12 @@ class RentDocsModule(private val context: ReactApplicationContext) :
     from: Context,
     html: String,
     widthMm: Double,
+    promise: Promise,
     ready: (WebView, contentMm: Double) -> Unit,
   ) {
     val view = WebView(from)
+    working.add(view)
+    main.postDelayed({ fail(view, promise, "timeout") }, TIMEOUT_MS)
     // Scripts are needed only to measure; all text in the page is escaped before it gets here.
     view.settings.javaScriptEnabled = true
     view.settings.blockNetworkLoads = true
@@ -160,11 +179,18 @@ class RentDocsModule(private val context: ReactApplicationContext) :
             measure(loaded, 0, ready)
           }
         }
+
+        override fun onRenderProcessGone(gone: WebView, detail: RenderProcessGoneDetail): Boolean {
+          fail(gone, promise, "renderer gone")
+          // True keeps Android from ending the whole app.
+          return true
+        }
       }
     view.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "utf-8", null)
   }
 
   private fun measure(view: WebView, attempt: Int, ready: (WebView, Double) -> Unit) {
+    if (view !in working) return
     val script =
       "document.fonts.status==='loaded'?document.body.getBoundingClientRect().height:0"
     view.evaluateJavascript(script) { result ->
@@ -180,5 +206,6 @@ class RentDocsModule(private val context: ReactApplicationContext) :
 
   companion object {
     const val NAME = "RentDocs"
+    private const val TIMEOUT_MS = 30_000L
   }
 }

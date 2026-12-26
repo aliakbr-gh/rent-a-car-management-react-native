@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { Text as RNText, type TextProps, type TextStyle } from 'react-native';
 import { useApp } from '../app/AppContext';
 import { colors, URDU_FONT } from './theme';
@@ -17,15 +17,21 @@ interface Props extends TextProps {
   center?: boolean;
 }
 
+const ARABIC = /[\u0600-\u06FF]/;
+/** The Nastaliq font has digits but no Latin letters, so "LEB-88" would come out in two fonts. */
+const needsUrduFont = (children: ReactNode): boolean =>
+  React.Children.toArray(children).some(c => typeof c !== 'string' || ARABIC.test(c));
+
 export function Txt({ v = 'body', color = colors.text, center, style, ...rest }: Props) {
   const { rtl } = useApp();
+  const urdu = rtl && needsUrduFont(rest.children);
   const base: TextStyle & { fontSize: number } = VARIANTS[v];
   // Nastaliq climbs diagonally: it needs about twice its size in height, and looks larger.
-  const size = rtl ? base.fontSize - 1.5 : base.fontSize;
+  const size = urdu ? base.fontSize - 1.5 : base.fontSize;
   const textStyle: TextStyle = {
     fontSize: size,
-    fontWeight: rtl && base.fontWeight ? '700' : base.fontWeight,
-    fontFamily: rtl ? URDU_FONT : undefined,
+    fontWeight: urdu && base.fontWeight ? '700' : base.fontWeight,
+    fontFamily: urdu ? URDU_FONT : undefined,
     color,
     lineHeight: Math.round(size * (rtl ? 2.1 : 1.35)),
     textAlign: center ? 'center' : 'auto',
