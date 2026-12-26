@@ -1,5 +1,6 @@
 import type { Sql, SqlValue } from '../db/database';
 import { SCHEMA_VERSION } from '../db/migrations';
+import { toMoment } from '../utils/dates';
 import { AppError } from '../utils/errors';
 
 const FORMAT = 'rent-a-car-backup';
@@ -143,6 +144,6 @@ export async function restoreSnapshot(db: Sql, text: string): Promise<SnapshotIn
 }
 
 export function backupFileName(now: Date): string {
-  const stamp = now.toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
+  const stamp = toMoment(now).replace(/[-:]/g, '').replace('T', '-');
   return `rent-a-car-${stamp}.json`;
 }

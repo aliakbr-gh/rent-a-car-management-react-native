@@ -7,15 +7,17 @@ export const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const e = escapeHtml;
 
+/** Only Urdu script comes from the Nastaliq font; Latin and digits stay in the system font. */
+const URDU = 'unicode-range:U+0600-06FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFF';
+
 function page(language: Language, style: string, body: string): string {
   const urdu = language === 'ur';
-  // Roboto has no Urdu letters, so it takes Latin and digits and Nastaliq draws the rest.
   return `<!DOCTYPE html><html lang="${language}" dir="${urdu ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><style>
-@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq.ttf);font-weight:400}
-@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq_bold.ttf);font-weight:700}
+@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq.ttf);font-weight:400;${URDU}}
+@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq_bold.ttf);font-weight:700;${URDU}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Roboto,UrduNastaliq,sans-serif;line-height:${urdu ? 2 : 1.4};color:#000;-webkit-print-color-adjust:exact}
+body{font-family:UrduNastaliq,sans-serif;line-height:${urdu ? 2 : 1.4};color:#000;-webkit-print-color-adjust:exact}
 ${style}</style></head><body>${body}</body></html>`;
 }
 
@@ -67,7 +69,7 @@ ${table.rows.length ? '' : `<p class="empty">${e(report.empty)}</p>`}`;
     `@page{size:A4;margin:14mm 12mm}
 body{font-size:10pt}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.7mm solid #0F4C81;padding-bottom:3mm}
-h1{font-size:16pt;color:#0F4C81}header div:last-child{text-align:end}header strong{font-size:13pt}
+h1{font-size:16pt;color:#0F4C81}header>div:last-child{text-align:end}header strong{font-size:13pt}
 .facts{display:flex;flex-wrap:wrap;gap:3mm;margin:5mm 0}
 .fact{flex:1 1 40mm;border:.3mm solid #CBD5E1;border-radius:2mm;padding:2mm 3mm}
 .fact span{color:#475569;font-size:9pt;display:block}.fact b{font-size:13pt}

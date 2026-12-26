@@ -93,7 +93,7 @@ describe('snapshot', () => {
   });
 
   it('names files by time', () => {
-    expect(s.backupFileName(NOW)).toBe('rent-a-car-20260615-1030.json');
+    expect(s.backupFileName(new Date(2026, 5, 15, 10, 30))).toBe('rent-a-car-20260615-1030.json');
   });
 });
 
