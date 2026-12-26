@@ -170,3 +170,14 @@ export const availableCars = (db: Sql, from: string, to: string, now = nowMoment
      ORDER BY c.make COLLATE NOCASE, c.model COLLATE NOCASE`,
     [from, to, now],
   );
+
+/** The same rule as OVERLAPS, for filtering a list while the times are being chosen. */
+export const isBusy = (
+  b: { status: string; start_at: string; end_at: string },
+  from: string,
+  to: string,
+  now: string,
+): boolean => {
+  const end = b.status === 'active' && b.end_at < now ? now : b.end_at;
+  return (b.status === 'active' || b.status === 'reserved') && b.start_at < to && end > from;
+};

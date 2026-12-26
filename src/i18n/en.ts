@@ -46,8 +46,10 @@ export const en = {
     damage_charge: 'Damage charge', toll_charge: 'Challan and tolls', damage_note: 'Damage details',
     received: 'Received now', deposit_used: 'Take from deposit', deposit_refund: 'Deposit given back',
     method: 'Paid by', date: 'Date', amount: 'Amount', type: 'Type', category: 'Category', vendor: 'Paid to',
+    businessName: 'Business name', businessPhone: 'Business phone', businessAddress: 'Business address', currency: 'Currency sign', countryCode: 'Country code', graceHours: 'Grace hours before a late day', slipTerms: 'Terms printed on slips',
   },
   hints: {
+    noCar: 'Leave empty for a cost of the whole business.',
     whatsapp: 'Leave empty if it is the same as the mobile number.', opening: 'What the customer already owed. Use minus for an advance.',
     kmLimit: 'Leave empty for unlimited.', net: 'Partners also bear their share of this car’s expenses.',
     gross: 'Partners are paid on rent alone; you bear all expenses.', adjustment: 'Plus adds to what you owe the partner; minus reduces it.',
@@ -135,10 +137,7 @@ export const en = {
     restoreAction: 'Replace my data', deleteAsk: 'Delete this copy from Google Drive?', restoreHint: 'A safety copy of the present data is kept before a restore.',
     undoRestore: 'Bring back data from before the restore',
   },
-  settings: {
-    business: 'Business details', businessName: 'Business name', businessPhone: 'Business phone', businessAddress: 'Business address', currency: 'Currency sign',
-    countryCode: 'Country code', graceHours: 'Grace hours before a late day', slipTerms: 'Terms printed on slips', termsHint: 'One term on each line.', slipSection: 'Slips', rules: 'Rules',
-  },
+  settings: { business: 'Business details', termsHint: 'One term on each line.' },
   errors: {
     unknown: 'Something went wrong. Please try again.', required: '{{field}} is required.', invalidDate: '{{field}} is not a valid date.',
     mustBePositive: '{{field}} must be more than zero.', mustNotBeNegative: '{{field}} cannot be negative.', outOfRange: '{{field}} must be between {{min}} and {{max}}.',

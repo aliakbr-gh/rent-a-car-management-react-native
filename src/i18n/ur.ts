@@ -48,8 +48,10 @@ export const ur: typeof en = {
     damage_charge: 'نقصان کے چارجز', toll_charge: 'چالان اور ٹول', damage_note: 'نقصان کی تفصیل',
     received: 'ابھی وصول', deposit_used: 'سیکیورٹی سے کٹوتی', deposit_refund: 'واپس کی گئی سیکیورٹی',
     method: 'ادائیگی کا ذریعہ', date: 'تاریخ', amount: 'رقم', type: 'قسم', category: 'زمرہ', vendor: 'کس کو ادا کیا',
+    businessName: 'کاروبار کا نام', businessPhone: 'کاروبار کا فون', businessAddress: 'کاروبار کا پتہ', currency: 'کرنسی کا نشان', countryCode: 'ملک کا کوڈ', graceHours: 'اضافی دن سے پہلے رعایتی گھنٹے', slipTerms: 'پرچی پر چھپنے والی شرائط',
   },
   hints: {
+    noCar: 'پورے کاروبار کے خرچ کے لیے خالی چھوڑ دیں۔',
     whatsapp: 'اگر موبائل نمبر ہی واٹس ایپ ہے تو خالی چھوڑ دیں۔', opening: 'گاہک کے ذمے پہلے سے رقم۔ ایڈوانس کے لیے منفی لکھیں۔',
     kmLimit: 'لامحدود کے لیے خالی چھوڑ دیں۔', net: 'شراکت دار اس گاڑی کے اخراجات میں بھی حصہ دار ہیں۔',
     gross: 'شراکت دار کو صرف کرائے پر حصہ ملتا ہے؛ تمام اخراجات آپ کے ذمے ہیں۔', adjustment: 'مثبت رقم شراکت دار کا بقایا بڑھاتی ہے؛ منفی کم کرتی ہے۔',
@@ -137,10 +139,7 @@ export const ur: typeof en = {
     restoreAction: 'میرا ڈیٹا بدل دیں', deleteAsk: 'گوگل ڈرائیو سے یہ نقل حذف کریں؟', restoreHint: 'بحالی سے پہلے موجودہ ڈیٹا کی حفاظتی نقل رکھی جاتی ہے۔',
     undoRestore: 'بحالی سے پہلے والا ڈیٹا واپس لائیں',
   },
-  settings: {
-    business: 'کاروبار کی تفصیل', businessName: 'کاروبار کا نام', businessPhone: 'کاروبار کا فون', businessAddress: 'کاروبار کا پتہ', currency: 'کرنسی کا نشان',
-    countryCode: 'ملک کا کوڈ', graceHours: 'اضافی دن سے پہلے رعایتی گھنٹے', slipTerms: 'پرچی پر چھپنے والی شرائط', termsHint: 'ہر سطر میں ایک شرط لکھیں۔', slipSection: 'پرچیاں', rules: 'اصول',
-  },
+  settings: { business: 'کاروبار کی تفصیل', termsHint: 'ہر سطر میں ایک شرط لکھیں۔' },
   errors: {
     unknown: 'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔', required: '{{field}} لازمی ہے۔', invalidDate: '{{field}} درست تاریخ نہیں۔',
     mustBePositive: '{{field}} صفر سے زیادہ ہونا چاہیے۔', mustNotBeNegative: '{{field}} منفی نہیں ہو سکتا۔', outOfRange: '{{field}} {{min}} اور {{max}} کے درمیان ہونا چاہیے۔',
