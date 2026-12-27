@@ -33,7 +33,7 @@ export function BookingRow({ booking: b }: { booking: Booking }) {
   return (
     <Row
       title={`${b.customer_name} · ${b.make} ${b.model}`}
-      subtitle={`${f.ltr(bookingNo(b.id))} · ${f.ltr(b.reg_no)}\n${f.moment(b.start_at)} – ${f.moment(b.returned_at ?? b.end_at)}`}
+      subtitle={`${f.ltr(bookingNo(b.id))} · ${f.ltr(b.reg_no)}\n${f.range(b.start_at, b.returned_at ?? b.end_at)}`}
       badge={<StatusBadge booking={b} />}
       onPress={() => nav.navigate('Booking', { id: b.id })}
     />

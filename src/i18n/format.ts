@@ -23,6 +23,8 @@ export function createFormatter(t: Translate, language: Language, currency: stri
     const hour = Number(h);
     return `${ltr(`${hour % 12 || 12}:${min}`)} ${t(hour < 12 ? 'common.am' : 'common.pm')}`;
   };
+  const moment = (value: string) =>
+    rtl(`${plainDate(dateOf(value))}${language === 'ur' ? '،' : ','} ${time(timeOf(value))}`);
   return {
     ltr,
     number: (value: number, decimals = 2) => ltr(formatNumber(value, decimals)),
@@ -33,8 +35,9 @@ export function createFormatter(t: Translate, language: Language, currency: stri
       key ? ltr(localPhone(key, countryCode)) : '',
     date: (iso: string) => rtl(plainDate(iso)),
     time,
-    moment: (moment: string) =>
-      rtl(`${plainDate(dateOf(moment))}${language === 'ur' ? '،' : ','} ${time(timeOf(moment))}`),
+    moment,
+    /** Isolated as a whole too: Android would lay two isolates out left to right, end date first. */
+    range: (from: string, to: string) => rtl(`${moment(from)} – ${moment(to)}`),
     month: (month: string) => {
       const [y, m] = month.split('-').map(Number);
       return `${t(`months.${m}`)} ${y}`;

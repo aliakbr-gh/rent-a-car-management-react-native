@@ -52,6 +52,8 @@ describe('formatting', () => {
     expect(['00:05', '12:00', '23:59'].map(f.time)).toEqual(['12:05 AM', '12:00 PM', '11:59 PM']);
     expect(f.moment('2026-12-07T09:30')).toBe('7 Dec 2026, 9:30 AM');
     expect(u.date('2026-12-07')).toBe('\u20677 دسمبر 2026\u2069');
+    // The whole range is one right-to-left run, so the start date is read first.
+    expect(u.range('2026-12-07T09:30', '2026-12-09T09:30')).toMatch(/^\u2067\u20677 .* – \u20679 .*\u2069\u2069$/);
     expect(u.money(-5)).toBe('\u2066-Rs 5\u2069');
   });
   it('names the field in errors and hides unexpected ones', () => {
