@@ -22,5 +22,7 @@ export const radius = { s: 8, m: 12, l: 16 } as const;
 /** Smallest comfortable touch target. */
 export const TOUCH = 48;
 
-/** The bundled Nastaliq font: android/app/src/main/assets/fonts/UrduNastaliq(_bold).ttf */
+/** Registered in MainApplication.kt from assets/fonts/UrduNastaliq.ttf. */
 export const URDU_FONT = 'UrduNastaliq';
+/** Noori Nastaleeq draws small for its size. Use about 0.9 with Noto Nastaliq Urdu. */
+export const URDU_SCALE = 1.3;

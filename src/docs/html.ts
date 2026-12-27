@@ -1,4 +1,5 @@
 import type { Language } from '../i18n';
+import { URDU_SCALE } from '../ui/theme';
 import type { Report } from './reports';
 import type { Slip } from './slip';
 
@@ -14,8 +15,7 @@ function page(language: Language, style: string, body: string): string {
   const urdu = language === 'ur';
   return `<!DOCTYPE html><html lang="${language}" dir="${urdu ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><style>
-@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq.ttf);font-weight:400;${URDU}}
-@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq_bold.ttf);font-weight:700;${URDU}}
+@font-face{font-family:UrduNastaliq;src:url(fonts/UrduNastaliq.ttf);size-adjust:${URDU_SCALE * 100}%;${URDU}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:UrduNastaliq,sans-serif;line-height:${urdu ? 2 : 1.4};color:#000;-webkit-print-color-adjust:exact}
 ${style}</style></head><body>${body}</body></html>`;

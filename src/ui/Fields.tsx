@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
   },
-  urduInput: { fontFamily: URDU_FONT, fontSize: 15, minHeight: 56 },
+  urduInput: { fontFamily: URDU_FONT, fontSize: 20, minHeight: 56 },
   multiline: { minHeight: 88, textAlignVertical: 'top' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   chip: {

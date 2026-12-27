@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react';
 import { Text as RNText, type TextProps, type TextStyle } from 'react-native';
 import { useApp } from '../app/AppContext';
-import { colors, URDU_FONT } from './theme';
+import { colors, URDU_FONT, URDU_SCALE } from './theme';
 
 const VARIANTS = {
   title: { fontSize: 20, fontWeight: '700' },
@@ -17,25 +17,39 @@ interface Props extends TextProps {
   center?: boolean;
 }
 
-const ARABIC = /[\u0600-\u06FF]/;
-/** The Nastaliq font has digits but no Latin letters, so "LEB-88" would come out in two fonts. */
-const needsUrduFont = (children: ReactNode): boolean =>
-  React.Children.toArray(children).some(c => typeof c !== 'string' || ARABIC.test(c));
+const URDU_WORDS = /([\u0600-\u06FF\u200C]+(?: +[\u0600-\u06FF\u200C]+)*)/;
 
-export function Txt({ v = 'body', color = colors.text, center, style, ...rest }: Props) {
+/** Puts only the Urdu words in Nastaliq, so names like "Toyota LEB-88" and figures keep one look. */
+function urduRuns(children: ReactNode, style: TextStyle): ReactNode {
+  return React.Children.toArray(children).map(child =>
+    typeof child !== 'string'
+      ? child
+      : child.split(URDU_WORDS).map((part, i) =>
+          // split() puts what the pattern captured at the odd places.
+          i % 2 ? <RNText key={i} style={style}>{part}</RNText> : part,
+        ),
+  );
+}
+
+export function Txt({ v = 'body', color = colors.text, center, style, children, ...rest }: Props) {
   const { rtl } = useApp();
-  const urdu = rtl && needsUrduFont(rest.children);
   const base: TextStyle & { fontSize: number } = VARIANTS[v];
-  // Nastaliq climbs diagonally: it needs about twice its size in height, and looks larger.
-  const size = urdu ? base.fontSize - 1.5 : base.fontSize;
   const textStyle: TextStyle = {
-    fontSize: size,
-    fontWeight: urdu && base.fontWeight ? '700' : base.fontWeight,
-    fontFamily: urdu ? URDU_FONT : undefined,
+    ...base,
     color,
-    lineHeight: Math.round(size * (rtl ? 2.1 : 1.35)),
+    // Nastaliq climbs diagonally: it needs about twice its size in height.
+    lineHeight: Math.round(base.fontSize * (rtl ? 2.1 : 1.35)),
     textAlign: center ? 'center' : 'auto',
     writingDirection: rtl ? 'rtl' : 'ltr',
   };
-  return <RNText {...rest} style={[textStyle, style]} />;
+  const urdu: TextStyle = {
+    fontFamily: URDU_FONT,
+    fontSize: Math.round(base.fontSize * URDU_SCALE),
+    fontWeight: base.fontWeight && '700',
+  };
+  return (
+    <RNText {...rest} style={[textStyle, style]}>
+      {rtl ? urduRuns(children, urdu) : children}
+    </RNText>
+  );
 }

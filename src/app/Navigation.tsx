@@ -41,7 +41,7 @@ function Tabs() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: rtl ? { fontFamily: URDU_FONT, fontSize: 11, lineHeight: 24 } : { fontSize: 12 },
+        tabBarLabelStyle: rtl ? { fontFamily: URDU_FONT, fontSize: 15, lineHeight: 24 } : { fontSize: 12 },
       }}>
       {TABS.map(([name, component], i) => (
         <Tab.Screen key={name} name={name} component={component}

@@ -85,6 +85,11 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    // Assets in local-assets (not in git) replace those in src/main, such as a licensed Urdu font.
+    sourceSets {
+        debug.assets.srcDir 'local-assets'
+        release.assets.srcDir 'local-assets'
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')

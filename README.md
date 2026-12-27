@@ -73,9 +73,11 @@ No file or key has to be added to the code. The app can only see the backups it 
 
 ## The Urdu font
 
-The app ships Noto Nastaliq Urdu ([SIL Open Font License](https://openfontlicense.org)). To use another
-Nastaliq font that you have the rights to, such as Noori Nastaliq, replace `UrduNastaliq.ttf` and
-`UrduNastaliq_bold.ttf` in `android/app/src/main/assets/fonts`, keep the file names, and build again.
+The repository has Noto Nastaliq Urdu ([SIL Open Font License](https://openfontlicense.org)). To build with
+another Nastaliq font, such as Jameel Noori Nastaleeq, save it as
+`android/app/local-assets/fonts/UrduNastaliq.ttf`. That folder is used first and is kept out of git, because
+such fonts may not be free to redistribute. Bold text is drawn from the same file. The text size suits
+Jameel Noori Nastaleeq; for another font, change `URDU_SCALE` in `src/ui/theme.ts`.
 
 ## Code
 
